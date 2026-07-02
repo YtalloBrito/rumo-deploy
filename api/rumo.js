@@ -27,9 +27,9 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Campo 'messages' é obrigatório." });
     }
 
-    // Proteção simples contra abuso/custo: nunca deixa passar de 1000 tokens de saída,
+    // Proteção simples contra abuso/custo: nunca deixa passar de 1500 tokens de saída,
     // e limita o tamanho do conteúdo enviado.
-    const cappedTokens = Math.min(Number(max_tokens) || 800, 1000);
+    const cappedTokens = Math.min(Number(max_tokens) || 800, 1500);
     const safeMessages = messages.map((m) => ({
       role: m.role === "assistant" ? "assistant" : "user",
       content: typeof m.content === "string" ? m.content.slice(0, 12000) : "",
@@ -46,6 +46,9 @@ module.exports = async function handler(req, res) {
         // Troque pelo model id que sua conta tiver disponível, se necessário.
         model: "claude-sonnet-5",
         max_tokens: cappedTokens,
+        // Desliga o "raciocínio estendido": para respostas curtas em JSON, ele só
+        // consome o orçamento de tokens sem necessidade, deixando a saída vazia.
+        thinking: { type: "disabled" },
         system: typeof system === "string" ? system.slice(0, 4000) : undefined,
         messages: safeMessages,
       }),
