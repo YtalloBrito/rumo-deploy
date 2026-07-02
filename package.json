@@ -1,0 +1,9 @@
+{
+  "name": "rumo-copiloto-financeiro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rumo — copiloto financeiro autônomo. Frontend estático + backend serverless (Vercel) que faz proxy seguro para a API da Anthropic.",
+  "engines": {
+    "node": ">=18"
+  }
+}
